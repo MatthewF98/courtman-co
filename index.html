@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BigChange × Courtman &amp; Co — Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bc-dark:#1a1f36;--bc-blue:#0066FF;--bc-blue-light:#3d8bfd;--bc-cyan:#00C2CB;--bc-green:#00C853;--bc-orange:#FF6D00;--bc-red:#FF3D57;--bc-white:#fff;--bc-gray-50:#f7f8fc;--bc-gray-100:#eef0f6;--bc-gray-200:#d8dce8;--bc-gray-400:#9298b0;--bc-gray-600:#5c6180;--bc-gray-800:#2d3250;--bc-radius:16px;--bc-shadow:0 4px 24px rgba(0,0,0,.06);--bc-shadow-lg:0 12px 48px rgba(0,0,0,.1)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bc-gray-50);color:var(--bc-gray-800);line-height:1.65;-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--bc-gray-100);transition:box-shadow .3s}.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.06)}.nav-inner{max-width:1140px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}.nav-logo img{height:32px}.nav-links{display:flex;gap:24px}.nav-links a{font-size:13px;font-weight:600;color:var(--bc-gray-600);text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--bc-blue)}
+.hero{position:relative;min-height:520px;background:linear-gradient(135deg,var(--bc-dark) 0%,#0d1b3e 40%,#0a2e5c 100%);display:flex;align-items:center;justify-content:center;padding:140px 32px 80px;overflow:hidden}.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(0,194,203,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,102,255,.12) 0%,transparent 50%)}.hero-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:60px 60px}.hero-content{position:relative;z-index:2;max-width:820px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,194,203,.12);border:1px solid rgba(0,194,203,.25);border-radius:50px;padding:6px 18px;font-size:12px;font-weight:600;color:var(--bc-cyan);letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;animation:fadeInDown .6s ease-out}.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--bc-cyan);animation:pulse-dot 2s infinite}@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(36px,5vw,56px);font-weight:400;color:var(--bc-white);line-height:1.15;margin-bottom:20px;animation:fadeInUp .7s ease-out .1s both}.hero h1 span{background:linear-gradient(135deg,var(--bc-cyan),var(--bc-blue-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero p{font-size:17px;color:rgba(255,255,255,.6);max-width:640px;margin:0 auto 36px;animation:fadeInUp .7s ease-out .25s both}
+.hero-stat-row{display:flex;justify-content:center;gap:48px;animation:fadeInUp .7s ease-out .4s both;flex-wrap:wrap}.hero-stat{text-align:center}.hero-stat .num{font-size:32px;font-weight:800;color:var(--bc-white)}.hero-stat .num em{font-style:normal;background:linear-gradient(135deg,var(--bc-cyan),var(--bc-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent}.hero-stat .lbl{font-size:12px;font-weight:500;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeInDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.section{max-width:1140px;margin:0 auto;padding:80px 32px}.section-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:12px}.section-tag::before{content:'';width:20px;height:2px;background:linear-gradient(90deg,var(--bc-blue),var(--bc-cyan));border-radius:2px}.section h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,3.5vw,40px);font-weight:400;color:var(--bc-dark);line-height:1.2;margin-bottom:16px}.section .subtitle{font-size:16px;color:var(--bc-gray-600);max-width:700px;margin-bottom:48px}
+.exec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}.exec-card{background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s}.exec-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}.exec-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}.exec-icon.blue{background:rgba(0,102,255,.08)}.exec-icon.cyan{background:rgba(0,194,203,.08)}.exec-icon.green{background:rgba(0,200,83,.08)}.exec-card h3{font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:10px}.exec-card p{font-size:14px;color:var(--bc-gray-600)}
+.impact-banner{background:linear-gradient(135deg,var(--bc-dark) 0%,#0d1b3e 100%);border-radius:var(--bc-radius);padding:56px 48px;color:var(--bc-white);position:relative;overflow:hidden}.impact-banner::before{content:'';position:absolute;top:-50%;right:-20%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,194,203,.1) 0%,transparent 70%)}.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:32px;position:relative;z-index:2}.impact-item h4{font-size:13px;font-weight:600;color:var(--bc-cyan);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}.impact-item p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.7}.impact-item .big-num{font-size:44px;font-weight:800;background:linear-gradient(135deg,var(--bc-cyan),var(--bc-green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;margin-bottom:8px}
+.roi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}.roi-card{background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);text-align:center;transition:transform .3s}.roi-card:hover{transform:translateY(-4px)}.roi-value{font-size:40px;font-weight:800;margin-bottom:4px}.roi-value.blue{color:var(--bc-blue)}.roi-value.cyan{color:var(--bc-cyan)}.roi-value.green{color:var(--bc-green)}.roi-value.orange{color:var(--bc-orange)}.roi-label{font-size:14px;font-weight:600;color:var(--bc-dark);margin-bottom:8px}.roi-desc{font-size:13px;color:var(--bc-gray-400);line-height:1.5}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}.case-card{background:var(--bc-white);border-radius:var(--bc-radius);overflow:hidden;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}.case-card:hover{transform:translateY(-4px);box-shadow:var(--bc-shadow-lg)}.case-body{padding:24px}.case-body h4{font-size:16px;font-weight:700;color:var(--bc-dark);margin-bottom:6px}.case-body .case-sector{font-size:11px;font-weight:600;color:var(--bc-blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}.case-body p{font-size:13px;color:var(--bc-gray-600);line-height:1.6}
+.contact-section{background:linear-gradient(135deg,var(--bc-dark),#0d1b3e);border-radius:var(--bc-radius);padding:48px;display:flex;align-items:center;gap:40px;color:#fff}.contact-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:#fff;flex-shrink:0}.contact-info h3{font-size:22px;font-weight:700;margin-bottom:4px}.contact-role{font-size:14px;color:var(--bc-cyan);font-weight:600;margin-bottom:12px}.contact-details{display:flex;gap:24px;flex-wrap:wrap}.contact-details span{font-size:13px;color:rgba(255,255,255,.6)}.contact-details a{color:rgba(255,255,255,.8);text-decoration:none}.contact-details a:hover{color:var(--bc-cyan)}
+.footer{text-align:center;padding:40px 32px;font-size:12px;color:var(--bc-gray-400)}
+@media(max-width:768px){.nav-links{display:none}.hero{padding:120px 24px 60px}.hero-stat-row{gap:24px}.section{padding:48px 20px}.impact-banner{padding:36px 24px}.contact-section{flex-direction:column;text-align:center;padding:36px 24px}.contact-details{justify-content:center}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .7s ease-out}.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav"><div class="nav-inner"><div class="nav-logo"><img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange"/></div><div class="nav-links"><a href="#summary">Summary</a><a href="#heard">What We Heard</a><a href="#impact">Impact</a><a href="#pricing">Pricing</a><a href="#growth">Growth</a><a href="#cases">Case Studies</a><a href="#contact">Next Steps</a></div></div></nav>
+
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Tailored Proposal for Courtman &amp; Co</div>
+    <h1>Transforming <span>Courtman &amp; Co</span> with BigChange</h1>
+    <p>One platform for your in-house maintenance team, subcontractor network, housing-association and council clients — replacing Google Sheets, paper job sheets, Appinate and your standalone vehicle tracker with a single source of truth.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="num"><em>1</em></div><div class="lbl">Platform, not bolted systems</div></div>
+      <div class="hero-stat"><div class="num"><em>£1</em></div><div class="lbl">Per subbie job — no licence fee</div></div>
+      <div class="hero-stat"><div class="num"><em>Built</em></div><div class="lbl">To scale from 4 to 40</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- EXEC SUMMARY -->
+<section class="section" id="summary">
+  <div class="reveal">
+    <div class="section-tag">Executive Summary</div>
+    <h2>The case for BigChange at Courtman</h2>
+    <p class="subtitle">Matthew — you said yourself the current setup "was fine to start with" but now you've taken on housing associations, you're talking to councils, and you've just brought two more engineers in today. The maintenance process needs to be scalable from day one. BigChange replaces the paper, the Google Sheets, the Appinate task forms and the standalone vehicle tracker with one platform that grows with you.</p>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-card reveal">
+      <div class="exec-icon blue">📋</div>
+      <h3>From Paper to Real-Time</h3>
+      <p>No more end-of-day job sheets, WhatsApp photos or Google Doc uploads. Engineers fill everything out on the tablet on-site — photos, signatures, worksheets — and the office sees it live. Tenants stop waiting for keys because the report's already through.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div class="exec-icon cyan">🔄</div>
+      <h3>Reallocating Jobs the Easy Way</h3>
+      <p>Mika's number-one wish, in her own words. Drag-and-drop scheduling plus Schedule Assist AI — when a reactive call comes in, the system tells you which engineer is closest, not free-est. Reshuffle the week in seconds, not through three spreadsheet tabs.</p>
+    </div>
+    <div class="exec-card reveal">
+      <div class="exec-icon green">🏢</div>
+      <h3>Ready for Council &amp; Housing Growth</h3>
+      <p>Parent contact structure maps directly to your model: a housing association sits at the top, their garages sit underneath. Profitability, reporting, SLAs, client portals — all broken down per client. Exactly the kind of evidence councils want before awarding contracts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE HEARD -->
+<section class="section" id="heard">
+  <div class="reveal">
+    <div class="section-tag">What We Heard</div>
+    <h2>Your specific pains — and how BigChange handles each</h2>
+    <p class="subtitle">Direct feedback from the demo, mapped to the BigChange feature that solves it.</p>
+  </div>
+  <div style="display:grid;gap:20px;" class="reveal">
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Data recording is a big one. We have to provide photos to clients — at the moment it's email, WhatsApp or uploading to a Google Doc folder at the end of the day. Takes time in the office to sort through."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Every photo is taken inside the job on the tablet — date, time and GPS-stamped automatically. Comes back into the office the second the engineer hits submit. No WhatsApp, no email, no Google Doc sorting. Photos sit attached to the job against the right client, ready to send to housing association or tenant.</p></div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Tenants are waiting for keys because they've already paid deposits — but we're still waiting for the report to come back. Customers get a bit funny when they're chasing us for photos that haven't been uploaded yet."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Pre-letting inspection becomes a worksheet template — mandatory photos, condition notes, engineer sign-off. Job closes, branded report auto-generates, tenant gets the keys the same day. Turns your customer-service pain into a differentiator.</p></div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Route planning is just postcodes on a map and working back out and in. It falls apart as soon as something changes — we can't quickly see if a reactive job is close enough, or on the way to something else."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Schedule Assist AI scans all four engineers' diaries and live locations in seconds. A reactive call comes in — it recommends the closest engineer, factoring in skills, vehicle, current job. One-click auto-route optimisation reorders the day when things change.</p></div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Being able to reallocate jobs a lot easier — that's the thing I've been wishing for the whole time I've been here." <span style="color:var(--bc-gray-400);font-size:12px;">— Mika</span></p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Drag-and-drop scheduler across daily, weekly and monthly views. Click, hold, drop — job moves to a new engineer or time slot. Engineer gets the update on their tablet instantly. Customer gets a new ETA automatically. Done.</p></div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Currently we're using Appinate for task forms and a separate vehicle tracker. We'd rather have something that does the full top-down rather than leave voids like that."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">BigChange replaces Appinate <em>and</em> your standalone vehicle tracker. Hardwired tracking is included — no extra subscription. Custom worksheets cover everything Appinate does and more (photos, signatures, conditional logic). One system, one login, one bill.</p></div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"A lot of our work is still subcontracted. How does BigChange handle that side — receiving quotes and invoices back, allocating tasks to externals?"</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;"><strong>Free subcontractor licences — £1 per job.</strong> Subbies download the same app, get jobs assigned, complete worksheets and photos, submit back to you. No per-user fee on your bill. Gives you full visibility over external work without the licence cost.</p></div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"The integration with our current system, how well that integrates — the information on our system would need to be replicated on BigChange and vice versa." <span style="color:var(--bc-gray-400);font-size:12px;">— Matthew</span></p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">Open REST API with full developer portal and documentation. Your systems team pushes/pulls tenant data, contacts, job status between your internal system and BigChange. Start with CSV import/export for speed, upgrade to full API sync when you're ready. You own the integration layer.</p></div>
+    </div>
+
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:28px 32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;">
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">🗣️ What you said</div><p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;font-style:italic;">"Significantly more reactive at the moment, but our goal is to get to a stage where we're more proactive."</p></div>
+      <div><div style="font-size:11px;font-weight:700;color:var(--bc-green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;">✅ How BigChange delivers</div><p style="font-size:14px;color:var(--bc-gray-800);line-height:1.65;">PPM automation schedules recurring jobs — monthly door checks, annual fire risk inspections, quarterly access audits — up to 12 months ahead. Client reminders go out automatically. Moves you from firefighting to planned work, which is also what housing associations pay a premium for.</p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section" id="impact">
+  <div class="reveal">
+    <div class="section-tag">Transformation Impact</div>
+    <h2>What Day 1 looks like at Courtman</h2>
+    <p class="subtitle">Not theoretical — the specific changes for your maintenance team from the first week live.</p>
+  </div>
+  <div class="impact-banner reveal">
+    <div class="impact-grid">
+      <div class="impact-item"><div class="big-num">Live</div><h4>Photos &amp; Reports</h4><p>Tenants get inspection reports same-day. Keys released faster. Housing associations see real-time evidence of work completed, branded with Courtman logo.</p></div>
+      <div class="impact-item"><div class="big-num">1-Click</div><h4>Reallocation</h4><p>Mika's daily job: moving engineers around as reactive calls come in. Drag-and-drop, system sends the update, customer gets new ETA automatically.</p></div>
+      <div class="impact-item"><div class="big-num">Zero</div><h4>Disjointed Tools</h4><p>Appinate retired. Google Sheets retired. Paper job sheets retired. Vehicle tracker retired. One platform, one login — back office, field, subbies, finance.</p></div>
+      <div class="impact-item"><div class="big-num">Auto</div><h4>PPM Scheduling</h4><p>Annual inspections, void checks, recurring maintenance — booked 12 months ahead. Your move from reactive-heavy to proactive, evidenced, ready for councils.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="section" id="roi">
+  <div class="reveal">
+    <div class="section-tag">The Value Side</div>
+    <h2>Where BigChange pays its way</h2>
+    <p class="subtitle">You called this a scalability problem. Here's what that looks like at Courtman's current scale — four engineers, subcontractor network, growing public-sector client base.</p>
+  </div>
+  <div class="roi-grid">
+    <div class="roi-card reveal"><div class="roi-value blue">+1</div><div class="roi-label">Extra Job Per Day</div><div class="roi-desc">Route optimisation and Schedule Assist typically unlock one extra job per engineer per day. Across four engineers, that's meaningful billable revenue with no extra headcount</div></div>
+    <div class="roi-card reveal"><div class="roi-value cyan">Same-Day</div><div class="roi-label">Key Handovers</div><div class="roi-desc">Pre-letting inspection reports complete on site, not tomorrow. Tenants move in on deposit day. Customer complaints drop, referrals go up</div></div>
+    <div class="roi-card reveal"><div class="roi-value green">£1</div><div class="roi-label">Per Subbie Job</div><div class="roi-desc">Free subcontractor licences with a flat £1/job fee. Scale your external network without scaling your software bill — unusual in this market</div></div>
+    <div class="roi-card reveal"><div class="roi-value orange">Tender</div><div class="roi-label">Ready</div><div class="roi-desc">Councils will want to see documented, audited job evidence before awarding contracts. Having BigChange in place is the difference between being shortlisted and not</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="reveal">
+    <div class="section-tag">Indicative Pricing</div>
+    <h2>Straightforward, per-user — subbies almost free</h2>
+    <p class="subtitle">As you've already got tablets, you don't need the hardware tier. Per-user pricing for your internal team, £1-per-job for subcontractors. List prices below, with a commercial conversation once you're confident the software fits.</p>
+  </div>
+
+  <div style="background:var(--bc-white);border-radius:var(--bc-radius);border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);overflow:hidden;" class="reveal">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+
+      <div style="padding:36px 32px;border-right:1px solid var(--bc-gray-100);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:10px;">Per User</div>
+        <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:8px;">
+          <span style="font-size:14px;font-weight:600;color:var(--bc-gray-400);">£</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:52px;line-height:1;color:var(--bc-dark);">79.95</span>
+          <span style="font-size:14px;color:var(--bc-gray-400);font-weight:500;">/month</span>
+        </div>
+        <div style="font-size:13px;color:var(--bc-gray-600);line-height:1.6;">Back office or mobile app user — same price. Full platform access: CRM, scheduling, tracking, worksheets, financials, reporting, Xero integration, customer portal.</div>
+      </div>
+
+      <div style="padding:36px 32px;border-right:1px solid var(--bc-gray-100);">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-cyan);margin-bottom:10px;">Subcontractors</div>
+        <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:8px;">
+          <span style="font-size:14px;font-weight:600;color:var(--bc-gray-400);">£</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:52px;line-height:1;color:var(--bc-dark);">1</span>
+          <span style="font-size:14px;color:var(--bc-gray-400);font-weight:500;">per job</span>
+        </div>
+        <div style="font-size:13px;color:var(--bc-gray-600);line-height:1.6;margin-bottom:10px;">Free subcontractor licences — no per-user fee. You only pay when they do a job. Full app access, photos, worksheets, job evidence back to you in real time.</div>
+        <div style="display:inline-block;background:rgba(0,200,83,.08);color:var(--bc-green);font-size:11px;font-weight:700;padding:4px 10px;border-radius:4px;letter-spacing:.04em;">✓ No hardware needed — you've got tablets</div>
+      </div>
+
+      <div style="padding:36px 32px;background:linear-gradient(135deg,rgba(0,102,255,.03),rgba(0,194,203,.04));">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-green);margin-bottom:10px;">Included As Standard</div>
+        <div style="font-size:13px;color:var(--bc-gray-800);line-height:1.9;">
+          ✓ Hardwired vehicle tracking<br>
+          ✓ Xero integration (2-way)<br>
+          ✓ Unlimited custom worksheets<br>
+          ✓ Schedule Assist AI<br>
+          ✓ Open API (for Cosmo integration)<br>
+          ✓ UK-based 24/7 support in Leeds
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="margin-top:24px;background:rgba(0,102,255,.04);border-left:4px solid var(--bc-blue);border-radius:8px;padding:20px 24px;" class="reveal">
+    <div style="font-size:13px;color:var(--bc-gray-800);line-height:1.6;"><strong>Heads up:</strong> These are list prices. Once we're aligned on functionality, we'll work through the commercials properly — sized around your 4 engineers + office users, subcontractor volume, and onboarding support. No surprises, no hidden fees.</div>
+  </div>
+</section>
+
+<!-- SOFTWARE FOR LIFE -->
+<section class="section" id="growth">
+  <div class="reveal">
+    <div class="section-tag">Software for Life</div>
+    <h2>Chosen once, grows with you forever</h2>
+    <p class="subtitle">The biggest risk with any system change is outgrowing it in 2–3 years. BigChange is designed so that doesn't happen. Courtman's growth story — housing associations today, councils tomorrow, bigger team after that — is exactly the curve the platform is built for.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;">
+
+    <div class="reveal" style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:10px;">Scales Without Replatforming</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;">4 engineers or 400</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Same platform runs a four-man team and Sunbelt Rentals (2,000+ users). As Courtman hires, takes on council contracts, expands the subcontractor network — you don't migrate to a new system. You add users.</p>
+    </div>
+
+    <div class="reveal" style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-cyan);margin-bottom:10px;">Customisation Keeps Pace</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;">Build your own workflows</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Worksheets, job types, alerts, reports — you configure all of it. When Courtman signs a council that wants a specific reporting format, you build it yourselves in days, not in a professional services project charged back to you.</p>
+    </div>
+
+    <div class="reveal" style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-green);margin-bottom:10px;">Continuous Release Cycle</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;">AI, Assets, Payments</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Lightning AI (automatic job summaries, natural-language reporting), Asset Management, BigChange Payments, Smart Dashcam — all released in the last 12 months. Platform customers get every new module as it ships.</p>
+    </div>
+
+    <div class="reveal" style="background:var(--bc-white);border-radius:var(--bc-radius);padding:32px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-orange);margin-bottom:10px;">UK Support in Leeds</div>
+      <h3 style="font-size:17px;font-weight:700;color:var(--bc-dark);margin-bottom:10px;">Same team, long-term</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">24/7 UK-based support, dedicated onboarding manager for the first 2–3 months, then an ongoing account team. Sheffield City Council just renewed 1,500 BigChange licences — our customers tend to stay.</p>
+    </div>
+
+  </div>
+
+  <div style="margin-top:32px;background:linear-gradient(135deg,rgba(0,102,255,.05),rgba(0,194,203,.05));border:1px solid rgba(0,102,255,.12);border-radius:var(--bc-radius);padding:32px;text-align:center;" class="reveal">
+    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);margin-bottom:8px;">The Nirvana Benchmark</div>
+    <p style="font-size:16px;color:var(--bc-gray-800);line-height:1.6;max-width:720px;margin:0 auto;"><strong>Nirvana Maintenance went from a small team to £2.7M turnover and 650% growth on the same BigChange platform.</strong> Started serving residential blocks, now manages 500+ properties and 300 contracts with RMG, Warwick, Trinity Estates. Same system. No replatforming. That's the shape Courtman can grow into.</p>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section" id="cases">
+  <div class="reveal">
+    <div class="section-tag">Customers In Your Space</div>
+    <h2>Property maintenance businesses running on BigChange</h2>
+    <p class="subtitle">Four customers that closely match Courtman's model — residential property maintenance, housing associations, councils, multi-trade.</p>
+  </div>
+  <div class="case-grid">
+
+    <a href="https://www.bigchange.com/success-stories/nirvana-maintenance-automates-multi-million-pound-business-growth-with-bigchange" target="_blank" rel="noopener" class="case-card reveal" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">
+      <div style="width:100%;height:180px;overflow:hidden;background:#1a1f36;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/65f96a6e380b7b053270cf30_65cf80f247a7fe7793d451b6_1200pix_BigChange_Nirvana_06677.avif" alt="Nirvana Maintenance" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Residential Property Maintenance · UK-wide</div>
+        <h4>Nirvana: 650% turnover growth</h4>
+        <p>Works with Residential Management Group, Warwick Estates, Trinity Estates — same residential property model as Courtman. <strong>500+ properties, 300 contracts, £2.7M turnover, 75% of financial workflows automated.</strong> Darren Waitson grew the team fivefold on BigChange.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read case study →</div>
+      </div>
+    </a>
+
+    <a href="https://www.bigchange.com/success-stories/gem-introduces-bigchanges-for-public-sector-contract-reporting" target="_blank" rel="noopener" class="case-card reveal" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">
+      <div style="width:100%;height:180px;overflow:hidden;background:#1a1f36;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/668ec5689f15ba5e89a06ab5_1200_bigchange_gem_03409.avif" alt="GEM Environmental" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Public Sector &amp; Housing · London</div>
+        <h4>GEM: 50,000 properties across councils</h4>
+        <p>Works directly with <strong>Westminster, Islington, Camden Councils</strong> plus housing associations — precisely the council work Courtman is lining up. 50,000 properties, 50% admin reduction, 10% engineer efficiency, 100% compliance. Evidence-led reporting is what wins and renews those contracts.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read case study →</div>
+      </div>
+    </a>
+
+    <a href="https://www.bigchange.com/success-stories/thirteen-boosts-fm-services-with-bigchange-mobile-tech" target="_blank" rel="noopener" class="case-card reveal" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">
+      <div style="width:100%;height:180px;overflow:hidden;background:#1a1f36;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/67d9ca6f7cf922a2f7575f1c_Thirteen.webp" alt="Thirteen" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Housing Association · North East</div>
+        <h4>Thirteen: largest housing association in the North East</h4>
+        <p>Transformed FM services with BigChange mobile tech across their entire field team. Direct relevance: you're selling <em>into</em> organisations like Thirteen. Being on the same platform their own field teams use makes the integration and reporting story much simpler.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Read case study →</div>
+      </div>
+    </a>
+
+    <a href="https://www.youtube.com/watch?v=lGeD_45cimM" target="_blank" rel="noopener" class="case-card reveal" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">
+      <div style="width:100%;height:180px;overflow:hidden;background:#1a1f36;position:relative;">
+        <img src="https://cdn.prod.website-files.com/652e90c1583f67a8de233f2d/67da907891732db96c1bc88f_Sherwoods.jpeg" alt="Sherwoods" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);">
+          <div style="width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.3);">
+            <div style="width:0;height:0;border-left:16px solid var(--bc-dark);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;"></div>
+          </div>
+        </div>
+        <div style="position:absolute;top:10px;right:10px;background:rgba(255,0,0,.9);color:#fff;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;">▶ Watch</div>
+      </div>
+      <div class="case-body">
+        <div class="case-sector">Multi-Trade FM · South West</div>
+        <h4>Sherwoods: one system, every trade</h4>
+        <p>Family-owned FM running roofing, electrical, plumbing, drainage, HVAC — 50 staff on BigChange 100% of the time for timesheets, job sheets, signatures and photographic evidence. Similar internal + subcontractor mix to Courtman.</p>
+        <div style="margin-top:14px;font-size:12px;font-weight:600;color:var(--bc-blue);">Watch their story →</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- NEXT STEPS -->
+<section class="section" id="contact">
+  <div class="reveal">
+    <div class="section-tag">Next Steps</div>
+    <h2>From here to decision</h2>
+    <p class="subtitle">You've said this goes back to the decision-makers, there's no hard deadline but it's getting more serious. Here's a simple path that respects that.</p>
+  </div>
+
+  <div style="margin-bottom:40px;" class="reveal">
+    <div style="background:var(--bc-white);border-radius:var(--bc-radius);padding:40px;border:1px solid var(--bc-gray-100);box-shadow:var(--bc-shadow);position:relative;overflow:hidden;max-width:720px;margin:0 auto;">
+      <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--bc-blue),var(--bc-cyan));border-radius:4px 0 0 4px;"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--bc-blue),var(--bc-cyan));color:white;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">→</div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bc-blue);">Next Step</span>
+      </div>
+      <h3 style="font-size:20px;font-weight:700;color:var(--bc-dark);margin-bottom:12px;">Share internally, then a quick catch-up</h3>
+      <p style="font-size:14px;color:var(--bc-gray-600);line-height:1.65;">Matthew — take this to Lewis and the decision-makers alongside the Clari recording. I'll come back with the two answers I owe you (subbie quotes from the app, and the integration capability with your internal system). Once you've had the internal chat, we'll catch up and work out what a commercial proposal looks like sized for Courtman's team and subbie volume.</p>
+    </div>
+  </div>
+
+  <div class="contact-section reveal">
+    <div class="contact-avatar">MF</div>
+    <div class="contact-info">
+      <h3>Matthew Fryer</h3>
+      <div class="contact-role">Account Executive — BigChange</div>
+      <div class="contact-details">
+        <span>📧 <a href="mailto:matthew.fryer@bigchange.com">matthew.fryer@bigchange.com</a></span>
+        <span>📞 <a href="tel:+447951081056">07951 081 056</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="footer"><img src="https://www.martinport.com/wp-content/uploads/2022/05/bigchange-logo.webp" alt="BigChange" style="height:24px;opacity:.4;margin-bottom:12px;"/><br>This proposal was prepared exclusively for Courtman &amp; Co. Confidential.</div>
+
+<script>
+const observer=new IntersectionObserver(e=>{e.forEach((e,i)=>{e.isIntersecting&&(setTimeout(()=>e.target.classList.add('visible'),i*80),observer.unobserve(e.target))})},{threshold:.15});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>20)});
+</script>
+</body>
+</html>
